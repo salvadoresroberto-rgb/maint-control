@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MaintControl">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Sistema profesional de gestión de mantenimiento industrial para entornos GMP">
+    <meta name="keywords" content="mantenimiento, industrial, GMP, farmacéutico, gestión">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.svg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    
+    <title>MaintControl Pro Mobile</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e1a;
+            color: #e8eaed;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 16px;
+        }
+        
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-card {
+            background: rgba(30, 41, 59, 0.95);
+            border-radius: 20px;
+            padding: 32px 24px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 10px;
+            color: #e8eaed;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-reset {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            margin-top: 12px;
+        }
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        
+        .credentials {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .credentials p {
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .cred-box {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(102, 126, 234, 0.2);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .mobile-message {
+            text-align: center;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .mobile-message h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #667eea;
+        }
+        
+        .mobile-message p {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+        
+        .icon {
+            font-size: 16px;
+        }
+    </style>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+            </div>
+            <h1>MaintControl Pro</h1>
+            <p class="subtitle">Gestión de Mantenimiento</p>
+            
+            <div id="alert"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" name="username" placeholder="Ingrese su usuario" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt icon"></i>
+                    <span>Iniciar Sesión</span>
+                </button>
+                
+                <button type="button" class="btn btn-reset" id="resetBtn">
+                    <i class="fas fa-redo-alt icon"></i>
+                    <span>Resetear Sistema</span>
+                </button>
+            </form>
+            
+            <div class="credentials">
+                <p>Credenciales de prueba:</p>
+                <div class="cred-box">
+                    <strong style="color: #a78bfa;">Supervisor:</strong> supervisor / super123
+                </div>
+                <div class="cred-box">
+                    <strong style="color: #34d399;">Mecánico:</strong> mecanico1 / mec123
+                </div>
+            </div>
+            
+            <div class="mobile-message">
+                <h3><i class="fas fa-mobile-alt"></i> Versión Móvil</h3>
+                <p>Para la experiencia completa con todos los módulos, utiliza la versión desktop: <strong>sistema-mantenimiento-completo.html</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar datos demo
+        function initializeData() {
+            if (!localStorage.getItem('usuarios')) {
+                const usuarios = [
+                    {
+                        id: 'user_001',
+                        username: 'supervisor',
+                        password: 'super123',
+                        nombre: 'Roberto García',
+                        email: 'roberto.garcia@maintcontrol.com',
+                        rol: 'supervisor',
+                        fechaCreacion: new Date().toISOString(),
+                        activo: true
+                    },
+                    {
+                        id: 'user_002',
+                        username: 'mecanico1',
+                        password: 'mec123',
+                        nombre: 'Juan Pérez',
+                        email: 'juan.perez@maintcontrol.com',
+                        rol: 'mecanico',
+                        especialidad: 'Mecánica General',
+                        fechaCreacion: new Date().toISOString(),
+                        activo: true
+                    },
+                    {
+                        id: 'user_003',
+                        username: 'mecanico2',
+                        password: 'mec123',
+                        nombre: 'Carlos Rodríguez',
+                        email: 'carlos.rodriguez@maintcontrol.com',
+                        rol: 'mecanico',
+                        especialidad: 'Electricidad Industrial',
+                        fechaCreacion: new Date().toISOString(),
+                        activo: true
+                    }
+                ];
+                localStorage.setItem('usuarios', JSON.stringify(usuarios));
+            }
+        }
+
+        // Login
+        function login(username, password) {
+            try {
+                const usuarios = JSON.parse(localStorage.getItem('usuarios') || '[]');
+                const usuario = usuarios.find(u => 
+                    u.username === username && 
+                    u.password === password && 
+                    u.activo
+                );
+                
+                if (usuario) {
+                    const { password, ...usuarioSinPassword } = usuario;
+                    localStorage.setItem('usuarioActual', JSON.stringify(usuarioSinPassword));
+                    return usuarioSinPassword;
+                }
+                return null;
+            } catch (error) {
+                console.error('Error en login:', error);
+                return null;
+            }
+        }
+
+        // Mostrar alerta
+        function showAlert(message, type = 'error') {
+            const alertDiv = document.getElementById('alert');
+            alertDiv.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fas fa-exclamation-circle icon"></i>
+                    ${message}
+                </div>
+            `;
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+
+            // Registrar Service Worker para PWA
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(registration => {
+                            console.log('ServiceWorker registrado:', registration.scope);
+                        })
+                        .catch(err => {
+                            console.log('ServiceWorker falló:', err);
+                        });
+                });
+            }
+
+            const loginForm = document.getElementById('loginForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                loginBtn.innerHTML = '<div class="spinner"></div><span>Ingresando...</span>';
+                loginBtn.disabled = true;
+                
+                setTimeout(() => {
+                    const usuario = login(username, password);
+                    
+                    if (usuario) {
+                        showAlert('¡Login exitoso! Redirigiendo...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'sistema-mantenimiento-completo.html';
+                        }, 1000);
+                    } else {
+                        showAlert('Usuario o contraseña incorrectos. Verifica las credenciales o resetea el sistema.', 'error');
+                        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt icon"></i><span>Iniciar Sesión</span>';
+                        loginBtn.disabled = false;
+                    }
+                }, 500);
+            });
+
+            resetBtn.addEventListener('click', function() {
+                if (confirm('¿Resetear el sistema? Se eliminarán todos los datos y se restaurarán los valores por defecto.')) {
+                    localStorage.clear();
+                    showAlert('Sistema reseteado. Recargando...', 'success');
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
